@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Photo & Location Submission</title>
+</head>
+<body>
+  <h2>Submit Photo and Location</h2>
+
+  <form
+    action="https://formsubmit.co/YOUR_EMAIL@example.com"
+    method="POST"
+    enctype="multipart/form-data"
+  >
+    <!-- Required -->
+    <input type="hidden" name="_subject" value="New Photo & Location Submission">
+    <input type="hidden" name="_captcha" value="false">
+
+    <!-- Location -->
+    <input type="hidden" id="latitude" name="latitude">
+    <input type="hidden" id="longitude" name="longitude">
+
+    <!-- Photo -->
+    <label>Upload Photo:</label><br>
+    <input type="file" name="photo" accept="image/*" required><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        document.getElementById("latitude").value = position.coords.latitude;
+        document.getElementById("longitude").value = position.coords.longitude;
+      },
+      () => {
+        alert("Location access is required.");
+      }
+    );
+  </script>
+</body>
+</html>
